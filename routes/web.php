@@ -16,3 +16,6 @@ Route::post('/contact', function () {
     $name = request('name');
     return "Thank you, $name! Your message has been received.";
 });
+Route::get('/calculator', function () {
+    return view('calculator');
+});
