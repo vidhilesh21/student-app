@@ -1,3 +1,7 @@
+<form method="POST" action="{{ route('logout') }}" style="display:inline; float:right;">
+    @csrf
+    <button type="submit">Logout</button>
+</form>
 <h1>Students</h1>
 
 @if(session('success'))
