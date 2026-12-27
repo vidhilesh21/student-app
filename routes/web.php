@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TodoController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,3 +20,6 @@ Route::post('/contact', function () {
 Route::get('/calculator', function () {
     return view('calculator');
 });
+
+Route::resource('todos', TodoController::class);
+Route::post('/todos/{todo}/toggle', [TodoController::class, 'toggle'])->name('todos.toggle');
