@@ -23,3 +23,4 @@ Route::get('/calculator', function () {
 
 Route::resource('todos', TodoController::class);
 Route::post('/todos/{todo}/toggle', [TodoController::class, 'toggle'])->name('todos.toggle');
+Route::resource('students', \App\Http\Controllers\StudentController::class);
