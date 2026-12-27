@@ -14,9 +14,14 @@
 <br><br>
 
 <table border="1" cellpadding="10">
-<tr><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Action</th></tr>
+<tr><th>Photo</th><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Action</th></tr>
 @foreach($students as $s)
 <tr>
+<td>
+    @if($s->photo)
+        <img src="{{ asset('storage/' . $s->photo) }}" alt="Photo" width="100">
+    @endif
+</td>
 <td>{{ $s->name }}</td>
 <td>{{ $s->email }}</td>
 <td>{{ $s->phone }}</td>

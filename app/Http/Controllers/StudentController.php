@@ -24,12 +24,20 @@ class StudentController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|min:3',
-            'email' => 'required|email|unique:students',
-            'phone' => 'nullable|min:10',
-            'course' => 'required',
-        ]);
-        Student::create($request->all());
+    'name' => 'required|min:3',
+    'email' => 'required|email|unique:students',
+    'phone' => 'nullable|min:10',
+    'course' => 'required',
+    'photo' => 'nullable|image|max:2048',
+]);
+
+$data = $request->except('photo');
+
+if ($request->hasFile('photo')) {
+    $data['photo'] = $request->file('photo')->store('photos', 'public');
+}
+
+Student::create($data);
         return redirect()->route('students.index')->with('success','Student added!');
     }
 
