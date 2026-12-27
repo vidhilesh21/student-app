@@ -5,7 +5,7 @@
 @endif
 
 <form method="GET" action="{{ route('students.index') }}">
-<input type="text" name="search" value="{{ $search }}" placeholder="Search name / email / course">
+<input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search name / email / course">
 <button>Search</button>
 </form>
 <br>

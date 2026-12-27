@@ -7,38 +7,36 @@ use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
-    public function index(Request $request)
-    {
-        $search = $request->search;
-        $students = Student::when($search, function($q) use ($search){
-            $q->where('name','like',"%$search%")->orWhere('email','like',"%$search%")->orWhere('course','like',"%$search%");
-        })->latest()->get();
-        return view('students.index', compact('students','search'));
-    }
+public function index(Request $request)
+{
+    $search = $request->search;
 
-    public function create()
-    {
-        return view('students.create');
-    }
+    $students = Student::when($search, function ($query) use ($search) {
+        $query->where('name', 'like', '%' . $search . '%')
+              ->orWhere('course', 'like', '%' . $search . '%');
+    })->get();
 
+    return view('students.index', compact('students', 'search'));
+}
     public function store(Request $request)
     {
         $request->validate([
-    'name' => 'required|min:3',
-    'email' => 'required|email|unique:students',
-    'phone' => 'nullable|min:10',
-    'course' => 'required',
-    'photo' => 'nullable|image|max:2048',
-]);
+            'name' => 'required|min:3',
+            'email' => 'required|email|unique:students',
+            'phone' => 'nullable|min:10',
+            'course' => 'required',
+            'photo' => 'nullable|image|max:2048',
+        ]);
 
-$data = $request->except('photo');
+        $data = $request->except('photo');
 
-if ($request->hasFile('photo')) {
-    $data['photo'] = $request->file('photo')->store('photos', 'public');
-}
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('photos', 'public');
+        }
 
-Student::create($data);
-        return redirect()->route('students.index')->with('success','Student added!');
+        Student::create($data);
+
+        return redirect()->route('students.index');
     }
 
     public function edit(Student $student)
@@ -50,17 +48,26 @@ Student::create($data);
     {
         $request->validate([
             'name' => 'required|min:3',
-            'email' => 'required|email|unique:students,email,'.$student->id,
+            'email' => 'required|email',
             'phone' => 'nullable|min:10',
             'course' => 'required',
+            'photo' => 'nullable|image|max:2048',
         ]);
-        $student->update($request->all());
-        return redirect()->route('students.index')->with('success','Student updated!');
+
+        $data = $request->except('photo');
+
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('photos', 'public');
+        }
+
+        $student->update($data);
+
+        return redirect()->route('students.index');
     }
 
     public function destroy(Student $student)
     {
         $student->delete();
-        return redirect()->route('students.index')->with('success','Student deleted!');
+        return redirect()->route('students.index');
     }
 }
