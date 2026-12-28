@@ -15,6 +15,7 @@
 <br>
 
 <a href="{{ route('students.create') }}">+ Add Student</a>
+<a href="{{ route('students.export') }}" style="background:green; color:white; padding:8px 12px; text-decoration:none; border-radius:4px;">Export CSV</a>
 <br><br>
 
 <table border="1" cellpadding="10">

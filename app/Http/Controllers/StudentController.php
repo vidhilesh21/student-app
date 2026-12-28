@@ -70,4 +70,22 @@ public function index(Request $request)
         $student->delete();
         return redirect()->route('students.index');
     }
+    public function export()
+{
+    $students = Student::all();
+    $filename = "students.csv";
+    $headers = [
+        "Content-type" => "text/csv",
+        "Content-Disposition" => "attachment; filename=$filename",
+    ];
+    $callback = function() use ($students) {
+        $file = fopen('php://output', 'w');
+        fputcsv($file, ['ID', 'Name', 'Email', 'Phone', 'Course']);
+        foreach ($students as $s) {
+            fputcsv($file, [$s->id, $s->name, $s->email, $s->phone, $s->course]);
+        }
+        fclose($file);
+    };
+    return response()->streamDownload($callback, $filename, $headers);
+}
 }

@@ -25,7 +25,7 @@ Route::get('/calculator', function () {
 Route::resource('todos', TodoController::class);
 Route::post('/todos/{todo}/toggle', [TodoController::class, 'toggle'])->name('todos.toggle');
 Route::middleware('auth')->group(function () {
-    Route::resource('students', \App\Http\Controllers\StudentController::class);
+Route::get('/students/export', [\App\Http\Controllers\StudentController::class, 'export'])->name('students.export');    Route::resource('students', \App\Http\Controllers\StudentController::class);
 });
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
