@@ -88,4 +88,20 @@ public function index(Request $request)
     };
     return response()->streamDownload($callback, $filename, $headers);
 }
+public function apiIndex()
+{
+    return response()->json(Student::all());
+}
+
+public function apiStore(Request $request)
+{
+    $student = Student::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'phone' => $request->phone,
+        'course' => $request->course,
+    ]);
+
+    return response()->json($student, 201);
+}
 }
